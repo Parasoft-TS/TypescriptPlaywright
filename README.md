@@ -17,9 +17,11 @@ On Windows, use `npm.cmd` if PowerShell blocks `npm`.
 
 ParaBank must already be running with its Java Application Coverage Agent online in your CTP environment.
 
-Copy [.env.example](.env.example) to `.env` and [coverage-integration.properties.example](coverage-integration.properties.example) to `coverage-integration.properties`. Keep your existing files if already configured.
+Copy [coverage-integration.properties.example](coverage-integration.properties.example) to `coverage-integration.properties`. The `.env` file is optional: copy [.env.example](.env.example) to `.env` if you want to configure values there. Keep your existing files if already configured.
 
-In `.env`, enter your ParaBank URL, an existing ParaBank account, and your CTP details:
+Place the properties file and optional `.env` in the project root, alongside [package.json](package.json), and run the npm commands from that folder. When present, `.env` loads automatically; you do not need to export its values manually. Existing terminal or CI environment variables take precedence over values in `.env`.
+
+If using `.env`, enter your ParaBank URL, an existing ParaBank account, and your CTP details:
 
 ```dotenv
 BASE_URL=http://localhost:8080/parabank/index.htm
@@ -34,10 +36,12 @@ CTP_USER_ID=
 COVERAGE_ENABLED=false
 ```
 
-- `CTP_URL`: CTP's base URL ending in `/em/`, not its `/welcome` page.
+- `CTP_URL`: CTP's base URL ending in `/em/`.
 - `CTP_ENV_ID`: the CTP environment ID containing your ParaBank coverage agent.
 - `CTP_USERNAME` / `CTP_PASSWORD`: your CTP credentials, separate from ParaBank's.
 - `CTP_USER_ID`: leave blank to generate a unique operator per run. For single-user agents, remove `parasoft.coverage.integration.ctp.userId` from your properties file.
+
+Alternatively, enter CTP values directly in `coverage-integration.properties`, replacing the `${env_var:...}` placeholders with your actual values. Without `.env`, supply `BASE_URL`, `PARABANK_USERNAME`, and `PARABANK_PASSWORD` through terminal or CI environment variables; these application settings do not belong in the coverage properties file.
 
 To publish collected coverage to DTP, configure the DTP destination in CTP and set this in your local `coverage-integration.properties`:
 
@@ -68,10 +72,4 @@ To run without coverage, keep `COVERAGE_ENABLED=false` and use:
 
 ```sh
 npm test
-```
-
-Open the test report afterward:
-
-```sh
-npm run report
 ```
