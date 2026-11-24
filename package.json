@@ -1,0 +1,35 @@
+{
+  "name": "typescript-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript Playwright example demonstrating ParaBank Java application coverage through Parasoft CTP",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.ts",
+    "test:smoke": "node scripts/run-tests.ts --grep @smoke",
+    "test:login": "node scripts/run-tests.ts --grep @login",
+    "test:coverage": "node scripts/run-tests.ts --coverage",
+    "test:coverage:login": "node scripts/run-tests.ts --coverage --grep @login",
+    "coverage:check": "node scripts/check-coverage.ts",
+    "test:wiring": "node --test validation/coverage-wiring.test.ts",
+    "verify": "npm run typecheck && npm run test:wiring",
+    "test:headed": "node scripts/run-tests.ts --headed",
+    "test:ui": "node scripts/run-tests.ts --ui",
+    "test:debug": "node scripts/run-tests.ts --debug",
+    "test:list": "node scripts/run-tests.ts --list --reporter=list",
+    "report": "playwright show-report",
+    "browsers:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "coverage-integration-typescript": "file:vendor/coverage-integration-typescript-0.1.6.tgz",
+    "dotenv": "latest",
+    "typescript": "latest"
+  }
+}

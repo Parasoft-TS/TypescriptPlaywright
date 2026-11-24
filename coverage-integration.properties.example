@@ -1,0 +1,16 @@
+# Copy to coverage-integration.properties. That local file is ignored by Git.
+# CTP application base URL (for example https://host/em/), not its welcome page.
+parasoft.coverage.integration.ctp.url=${env_var:CTP_URL}
+parasoft.coverage.integration.ctp.envId=${env_var:CTP_ENV_ID}
+parasoft.coverage.integration.dtp.sessionTag=typescript-playwright-parabank
+parasoft.coverage.integration.dtp.publish=false
+
+parasoft.coverage.integration.ctp.auth.username=${env_var:CTP_USERNAME}
+parasoft.coverage.integration.ctp.auth.password=${env_var:CTP_PASSWORD}
+# For bearer authentication, remove the two Basic authentication properties above.
+# parasoft.coverage.integration.ctp.auth.token=${env_var:CTP_TOKEN}
+
+# The launcher creates a unique operator ID if CTP_USER_ID is unset or blank.
+# If your agent is single-user, remove this property instead.
+parasoft.coverage.integration.ctp.userId=${env_var:CTP_USER_ID}
+parasoft.coverage.integration.parallel.test.enabled=false
