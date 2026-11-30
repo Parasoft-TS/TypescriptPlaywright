@@ -4,14 +4,21 @@ This example runs TypeScript Playwright tests against Parasoft ParaBank and capt
 
 ## Install
 
-Use Node.js 22.18.0 or newer. From the project folder, run:
+Use Node.js 22.18.0 or newer. Keep the supplied `coverage-integration-typescript.tgz` anywhere accessible; no `vendor/` directory or extraction is required. From the project root, install it using an absolute or relative path. Replace the example path below with your actual tarball location:
 
 ```sh
-npm ci
+npm install --save-dev "/path/to/coverage-integration-typescript.tgz"
 npm run browsers:install
+npm ls coverage-integration-typescript
 ```
 
 On Windows, use `npm.cmd` if PowerShell blocks `npm`.
+
+In this workspace, the dependency uses `../coverage-integration-typescript/releases/coverage-integration-typescript.tgz`. You can install from another location with the same command above. npm installs the library and TypeScript declarations into `node_modules` and records the tarball's source path in the manifest and lockfile; it does not copy the tarball into your project.
+
+Verify the supplied tarball's SHA-256 against its `SHA256SUMS.txt`. The checksum identifies the exact build; `npm ls` shows the installed npm version. To update the library, rerun the install command with the new tarball and commit the updated manifest and lockfile.
+
+For clean installs, use `npm ci` with the tarball available at the recorded path. Other workstations and CI runners must provide that path or install from their own location to update the dependency first.
 
 ## Configure ParaBank and CTP
 
@@ -33,7 +40,7 @@ CTP_ENV_ID=your-environment-id
 CTP_USERNAME=your-ctp-user
 CTP_PASSWORD=your-ctp-password
 CTP_USER_ID=
-COVERAGE_ENABLED=false
+COVERAGE_ENABLED=true
 ```
 
 - `CTP_URL`: CTP's base URL ending in `/em/`.
@@ -67,6 +74,15 @@ npm run test:coverage
 ```
 
 The coverage commands enable collection even with `COVERAGE_ENABLED=false` and manage the CTP session automatically. `coverage:check` only validates settings; it does not test the connection.
+
+For normal `npx playwright test` or VS Code Playwright runs to use the integration, set `COVERAGE_ENABLED=true` in `.env`. The setup and shared fixtures are already wired.
+
+## Debug logs
+For debug logs, add this to `.env` or set it in the terminal running the tests:
+
+```dotenv
+PARASOFT_COVERAGE_LOG_LEVEL=debug
+```
 
 To run without coverage, keep `COVERAGE_ENABLED=false` and use:
 

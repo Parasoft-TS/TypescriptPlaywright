@@ -28,7 +28,7 @@
   "devDependencies": {
     "@playwright/test": "latest",
     "@types/node": "latest",
-    "coverage-integration-typescript": "file:vendor/coverage-integration-typescript-0.1.6.tgz",
+    "coverage-integration-typescript": "file:../coverage-integration-typescript/releases/coverage-integration-typescript.tgz",
     "dotenv": "latest",
     "typescript": "latest"
   }
